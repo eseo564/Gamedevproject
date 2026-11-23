@@ -48,10 +48,16 @@ position = Vector2(199, 563)
 shape = SubResource("RectangleShape2D_pcxn1")
 metadata/_edit_lock_ = true
 
-[node name="Glow" type="Polygon2D" parent="Interactables/Water" unique_id=1325209232]
+[node name="BucketGlow" type="Polygon2D" parent="Interactables/Water" unique_id=828568179]
+polygon = PackedVector2Array(181, 691, 213, 691, 232, 679, 238, 666, 257, 613, 262, 604, 262, 585, 260, 578, 249, 565, 232, 555, 212, 548, 192, 548, 188, 538, 183, 537, 178, 539, 167, 534, 146, 533, 135, 535, 135, 539, 132, 568, 132, 623, 135, 664, 165, 688)
+
+[node name="Outline" type="Line2D" parent="Interactables/Water/BucketGlow" unique_id=1099325180]
+
+[node name="PuddleGlow" type="Polygon2D" parent="Interactables/Water" unique_id=1325209232]
+visible = false
 polygon = PackedVector2Array(209, 666, 229, 666, 252, 671, 262, 675, 259, 681, 251, 686, 236, 688, 175, 688, 158, 683, 157, 673, 171, 668, 188, 666)
 
-[node name="Outline" type="Line2D" parent="Interactables/Water/Glow" unique_id=2082986184]
+[node name="Outline" type="Line2D" parent="Interactables/Water/PuddleGlow" unique_id=2082986184]
 
 [node name="WallCode" type="Area2D" parent="Interactables" unique_id=940579761]
 

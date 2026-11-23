@@ -20,9 +20,15 @@ metadata/_edit_lock_ = true
 [node name="Door" type="Area2D" parent="Interactables" unique_id=1397999994]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door" unique_id=1527159346]
+visible = false
 position = Vector2(389.5, 348)
 shape = SubResource("RectangleShape2D_ic7vj")
 metadata/_edit_lock_ = true
+
+[node name="DoorGlow" type="Polygon2D" parent="Interactables/Door" unique_id=72723568]
+polygon = PackedVector2Array(356, 399, 423, 399, 423, 297, 356, 297, 356, 399)
+
+[node name="Outline" type="Line2D" parent="Interactables/Door/DoorGlow" unique_id=108758394]
 
 [node name="Sewer" type="Area2D" parent="Interactables" unique_id=1112986403]
 

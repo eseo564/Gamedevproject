@@ -1,24 +1,29 @@
+
 extends Node2D
 
 @onready var background = $Background
 @onready var toilet = $Interactables/Toilet
 
+@onready var toilet_glow = $Interactables/Toilet/ToiletGlow
+@onready var key_glow = $Interactables/Toilet/KeyGlow
+@onready var flush_sfx = $FlushSfx
+
 var bg_start = preload("res://assets/backgrounds/toiletroom/toiletroom_start.png")
 var bg_key_flushed = preload("res://assets/backgrounds/toiletroom/toiletroom_key_flushed.png")
 var bg_key_collected = preload("res://assets/backgrounds/toiletroom/toiletroom_key_collected.png")
 
-@onready var key_glow = $Interactables/Toilet/KeyGlow
-@onready var flush_sfx = $FlushSfx
+var toilet_hovered = false
+
 
 func _ready():
 	toilet.input_event.connect(_on_toilet_clicked)
-	
+
+	setup_glow(toilet_glow)
 	setup_glow(key_glow)
-	
+
 	toilet.mouse_entered.connect(_on_toilet_hover_entered)
 	toilet.mouse_exited.connect(_on_toilet_hover_exited)
-	
-	
+
 	update_room()
 
 
@@ -59,36 +64,32 @@ func interact_with_toilet():
 	await Dialogue.show_text("A dirty toilet... There's no way I'm using that")
 	await Dialogue.show_text("There's something shining in there...")
 
+
 func setup_glow(glow):
-	var outline = glow.get_node_or_null("Outline")
-
-	if outline == null:
-		push_error("Missing Outline under " + glow.name)
-		return
-
-	glow.color = Color(1.0, 1.0, 1.0, 0.0)
-	glow.z_index = 10
-
-	outline.position = Vector2.ZERO
-	outline.points = glow.polygon
-	outline.closed = true
-	outline.width = 3.0
-	outline.default_color = Color(1.0, 1.0, 1.0, 0.3)
-	outline.antialiased = true
-	outline.visible = true
-
-
-func update_hover_glow(glow, hovered, available):
-	glow.visible = hovered and available
+	GlowFx.build(glow)
 
 
 func _on_toilet_hover_entered():
-	if GameManager.toilet_flushed and not GameManager.key_acquired:
-		key_glow.show()
+	toilet_hovered = true
+	update_toilet_glow()
 
 
 func _on_toilet_hover_exited():
+	toilet_hovered = false
+	update_toilet_glow()
+
+
+func update_toilet_glow():
+	toilet_glow.hide()
 	key_glow.hide()
+
+	if not toilet_hovered or GameManager.key_acquired:
+		return
+
+	if GameManager.toilet_flushed:
+		key_glow.show()
+	else:
+		toilet_glow.show()
 
 
 func update_room():
@@ -100,5 +101,5 @@ func update_room():
 
 	else:
 		background.texture = bg_start
-		
-	key_glow.hide()
+
+	update_toilet_glow()

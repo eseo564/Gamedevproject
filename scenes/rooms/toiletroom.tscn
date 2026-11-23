@@ -24,6 +24,12 @@ polygon = PackedVector2Array(662, 564, 667, 588, 685, 583, 680, 568, 730, 554, 7
 
 [node name="Outline" type="Line2D" parent="Interactables/Toilet/KeyGlow" unique_id=1185562176]
 
+[node name="ToiletGlow" type="Polygon2D" parent="Interactables/Toilet" unique_id=1814163492]
+polygon = PackedVector2Array(450, 593, 513, 557, 573, 528, 577, 507, 588, 504, 590, 519, 604, 514, 624, 514, 623, 505, 637, 501, 659, 498, 677, 499, 681, 504, 698, 505, 712, 508, 725, 514, 740, 515, 746, 512, 763, 513, 781, 528, 780, 534, 769, 531, 769, 544, 786, 549, 789, 563, 785, 582, 777, 603, 753, 633, 733, 653, 686, 678, 637, 702, 613, 703, 575, 697, 531, 693, 487, 677, 458, 661, 451, 655, 446, 649, 442, 641, 438, 628, 438, 605, 441, 600)
+uv = PackedVector2Array(-445.5, -43)
+
+[node name="Outline" type="Line2D" parent="Interactables/Toilet/ToiletGlow" unique_id=1495457052]
+
 [node name="FlushSfx" type="AudioStreamPlayer" parent="." unique_id=1181104610]
 stream = ExtResource("3_nvp1v")
 volume_db = -9.237
