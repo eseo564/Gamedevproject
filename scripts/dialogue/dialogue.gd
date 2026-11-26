@@ -5,7 +5,7 @@ signal finished
 @onready var box = $TextureRect
 @onready var label = $TextureRect/Label
 
-const REVEAL_SPEED = 0.05  # seconds per letter, lower = faster
+const REVEAL_SPEED = 0.02  # seconds per letter, lower = faster
 
 var waiting_for_click = false
 var revealing = false
