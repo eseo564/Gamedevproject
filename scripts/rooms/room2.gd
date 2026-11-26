@@ -10,7 +10,8 @@ extends Node2D
 @onready var safe_glow = $Interactables/Safe/Glow
 @onready var flashlight_glow = $Interactables/Safe/FlashlightGlow
 @onready var rat_glow = $Interactables/RatHole/Glow
-@onready var water_glow = $Interactables/Water/Glow
+@onready var puddle_glow = $Interactables/Water/PuddleGlow
+@onready var bucket_glow = $Interactables/Water/BucketGlow
 
 @onready var mouse_sfx = $MouseSfx
 
@@ -32,6 +33,7 @@ var bg_wall_code_rat = preload("res://assets/backgrounds/room2/room2_wall_code_r
 
 var bite_flash: ColorRect
 var room_origin = Vector2.ZERO
+var water_hovered = false
 
 
 func _ready():
@@ -55,7 +57,8 @@ func _ready():
 	setup_glow(safe_glow)
 	setup_glow(flashlight_glow)
 	setup_glow(rat_glow)
-	setup_glow(water_glow)
+	setup_glow(puddle_glow)
+	setup_glow(bucket_glow)
 
 	safe.mouse_entered.connect(_on_safe_hover_entered)
 	safe.mouse_exited.connect(_on_safe_hover_exited)
@@ -268,11 +271,26 @@ func _on_rat_hover_exited():
 
 
 func _on_water_hover_entered():
-	water_glow.show()
+	water_hovered = true
+	update_water_glow()
 
 
 func _on_water_hover_exited():
-	water_glow.hide()
+	water_hovered = false
+	update_water_glow()
+
+
+func update_water_glow():
+	puddle_glow.hide()
+	bucket_glow.hide()
+
+	if not water_hovered:
+		return
+
+	if GameManager.bucket_filled:
+		bucket_glow.show()
+	elif not GameManager.bucket_placed:
+		puddle_glow.show()
 
 
 func update_room():
@@ -315,4 +333,4 @@ func update_room():
 	safe_glow.hide()
 	flashlight_glow.hide()
 	rat_glow.hide()
-	water_glow.hide()
+	update_water_glow()
