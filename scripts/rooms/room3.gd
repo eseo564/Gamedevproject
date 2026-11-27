@@ -62,7 +62,21 @@ func _on_sewer_clicked(_viewport, event, _shape_idx):
 
 
 func interact_with_door():
-	pass
+	if Inventory.selected_item != "":
+		await Dialogue.wrong_item()
+		return
+
+	GameManager.door_clicks += 1	
+
+	if GameManager.door_clicks == 1:
+		await Dialogue.show_text("It's unlocked...")
+		await Dialogue.show_text("It leads upstairs.")
+	elif GameManager.door_clicks == 2:
+		await Dialogue.show_text("I don't know if it's a good idea to go up there.")
+		await Dialogue.show_text("She might catch me...")
+	else:
+		await Dialogue.show_text("...Here goes nothing.")
+		get_tree().change_scene_to_file("res://scenes/rooms/upstairs.tscn")
 
 
 func interact_with_toolbox():

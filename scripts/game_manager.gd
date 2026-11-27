@@ -28,4 +28,7 @@ var sewer_opened = false
 
 # Toilet Room
 var toilet_flushed = false
-var key_acquired = false
+var key_acquired = false 
+
+# Upstairs
+var door_clicks = 0

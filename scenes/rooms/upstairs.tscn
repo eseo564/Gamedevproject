@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://byt2udrg06ywl"]
+
+[ext_resource type="Texture2D" uid="uid://hp8ogfubvptr" path="res://assets/backgrounds/upstairs/upstairs.png" id="1_bwc7s"]
+[ext_resource type="Script" uid="uid://bv47ryx0wjrei" path="res://scripts/rooms/upstairs.gd" id="1_yolvb"]
+[ext_resource type="Texture2D" uid="uid://yqnpeohfypgv" path="res://assets/GF/girl_smile.png" id="3_1v37d"]
+
+[node name="Upstairs" type="Control" unique_id=1816745394]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_yolvb")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2139126263]
+layout_mode = 1
+texture = ExtResource("1_bwc7s")
+stretch_mode = 6
+
+[node name="Girl" type="Sprite2D" parent="." unique_id=448624077]
+position = Vector2(665, 388.00003)
+scale = Vector2(0.32373047, 0.32373047)
+texture = ExtResource("3_1v37d")
