@@ -3,7 +3,10 @@ extends Control
 const GIRL_SMILE = "res://assets/GF/girl_smile.png"      # slight smile
 const GIRL_GRIN = "res://assets/GF/girl_grin.png"        # wide smile with teeth
 const GIRL_CLOSED = "res://assets/GF/girl_closed.png"    # wide smile, eyes closed
-const GIRL_CRAZY = "res://assets/GF/girl_crazy.png"      # crazy face
+const GIRL_CRAZY = "res://assets/GF/girl_crazy.png"      # crazy face 
+
+const GIRL_FONT = "res://assets/UI/Stay_With_Me.otf"
+const GIRL_FONT_SIZE = 64   # 0 = same size as normal text; try 36 to 50 if her font looks too small or too big
 
 const BLOOD_COLORS = [Color(0.4, 0, 0), Color(0.55, 0.02, 0.02), Color(0.72, 0.05, 0.05)]
 
@@ -34,26 +37,30 @@ func _ready():
 # ---------------- the scene ----------------
 
 func play_scene():
-	await Dialogue.show_text("Okay, gotta find a way out-")
+	await Dialogue.show_text("Okay, gotta find a way out—")
 
 	slide_girl_in()  # she slides in during the pause
 	await Dialogue.show_text("...")
 
 	await say("Oh? There you are, sweetheart.", GIRL_SMILE)
-	await say("I turned my back for one minute, and you slipped right out of the basement.", GIRL_SMILE)
-	await say("Clever. I do love a clever one.", GIRL_GRIN)
+	await say("I was just about to head down there, and you saved me the trip.", GIRL_SMILE)
+	await say("How thoughtful of you~", GIRL_GRIN)
+	await say("I do love a considerate one.", GIRL_GRIN)
 	await say("But you didn't really think you were leaving, did you?", GIRL_GRIN)
-	await Dialogue.show_text("Please... I won't tell anyone.")
-	await say("Everyone says they'll stay forever. I just like to make it true.", GIRL_CLOSED)
+	await Dialogue.show_text("Please... let me leave!")
+	await Dialogue.show_text("I promise I won't tell anyone!")
+	await say("Didn't you want to stay with me forever?.", GIRL_CLOSED)
+	await say("I'm just making your dreams come true~", GIRL_CLOSED)
 	await say("Don't be scared. It only hurts for a little while.", GIRL_CLOSED)
-	await say("Now hold still, darling. Let me break your heart.", GIRL_CRAZY)
+	await say("Now hold still, darling.", GIRL_CRAZY)
+	await say("Let me show you my love~", GIRL_CRAZY)
 
 	await kill_sequence()
 
 
 func say(text: String, texture_path: String):
 	girl.texture = load(texture_path)
-	await Dialogue.show_text(text)
+	await Dialogue.show_text(text, GIRL_FONT, GIRL_FONT_SIZE)
 
 
 func slide_girl_in():
@@ -86,8 +93,7 @@ func kill_sequence():
 		await get_tree().create_timer(0.06).timeout
 
 	await get_tree().create_timer(2.0).timeout
-	await fade_to(1.0, 1.5)
-	# TODO: game over screen goes here
+	await fade_out_and_leave("res://scenes/death.tscn")
 
 
 # ---------------- effects ----------------
@@ -168,7 +174,24 @@ func make_drip(from: Vector2, color: Color):
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
-# ---------------- helpers ----------------
+# ---------------- helpers ---------------- 
+
+func fade_out_and_leave(next_scene: String):
+	var layer = CanvasLayer.new()
+	layer.layer = 100   # above the dialogue box and everything else
+	add_child(layer)
+
+	var cover = ColorRect.new()
+	cover.color = Color(0, 0, 0, 0)
+	cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(cover)
+	cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var tween = create_tween()
+	tween.tween_property(cover, "color:a", 1.0, 1.5)
+	await tween.finished
+
+	get_tree().change_scene_to_file(next_scene)
 
 func random_point(low: float, high: float) -> Vector2:
 	var screen = get_viewport_rect().size

@@ -41,3 +41,9 @@ func clear_selection():
 
 func is_selected(item):
 	return selected_item == item
+	
+func reset():
+	items = []
+	selected_item = ""
+	inventory_changed.emit()
+	selection_changed.emit()

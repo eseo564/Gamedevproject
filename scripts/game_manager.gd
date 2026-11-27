@@ -31,4 +31,11 @@ var toilet_flushed = false
 var key_acquired = false 
 
 # Upstairs
-var door_clicks = 0
+var door_clicks = 0 
+
+func reset():
+	var fresh = get_script().new()
+	for prop in get_script().get_script_property_list():
+		if prop.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			set(prop.name, fresh.get(prop.name))
+	fresh.free()

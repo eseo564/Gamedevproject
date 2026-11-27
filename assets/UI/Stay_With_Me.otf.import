@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bb6juhml1bw17"
-path="res://.godot/imported/Stay With Me.otf-9b0eaa8bfb2e1ed64aaf32c0940e99f9.fontdata"
+path="res://.godot/imported/Stay_With_Me.otf-01ee53594a4e55bf9024924d0683296c.fontdata"
 
 [deps]
 
-source_file="res://assets/UI/Stay With Me.otf"
-dest_files=["res://.godot/imported/Stay With Me.otf-9b0eaa8bfb2e1ed64aaf32c0940e99f9.fontdata"]
+source_file="res://assets/UI/Stay_With_Me.otf"
+dest_files=["res://.godot/imported/Stay_With_Me.otf-01ee53594a4e55bf9024924d0683296c.fontdata"]
 
 [params]
 
