@@ -8,7 +8,9 @@ extends Node2D
 @onready var sewer_glow_closed = $Interactables/Sewer/SewerGlowClosed
 @onready var sewer_glow_opened = $Interactables/Sewer/SewerGlowOpened
 @onready var padlock_glow = $Interactables/Toolbox/PadLockGlow
-@onready var crowbar_glow = $Interactables/Toolbox/CrowbarGlow
+@onready var crowbar_glow = $Interactables/Toolbox/CrowbarGlow 
+
+@onready var door_glow = $Interactables/Door/DoorGlow
 
 var bg_start = preload("res://assets/backgrounds/room3/room3_start.png")
 var bg_padlock_complete = preload("res://assets/backgrounds/room3/room3_padlock_complete.png")
@@ -25,13 +27,19 @@ func _ready():
 	setup_glow(sewer_glow_closed)
 	setup_glow(sewer_glow_opened)
 	setup_glow(padlock_glow)
-	setup_glow(crowbar_glow)
+	setup_glow(crowbar_glow) 
+	
+	setup_glow(door_glow)
+	door.mouse_entered.connect(func(): door_glow.show())
+	door.mouse_exited.connect(func(): door_glow.hide())
 
 	toolbox.mouse_entered.connect(_on_toolbox_hover_entered)
 	toolbox.mouse_exited.connect(_on_toolbox_hover_exited)
 
 	sewer.mouse_entered.connect(_on_sewer_hover_entered)
-	sewer.mouse_exited.connect(_on_sewer_hover_exited)
+	sewer.mouse_exited.connect(_on_sewer_hover_exited) 
+	
+	door_glow.hide()
 	update_room()
 
 

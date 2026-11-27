@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Game Dev Project"
-run/main_scene="uid://dq84vojqgn1cw"
+run/main_scene="uid://wk5kfxupah65"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
