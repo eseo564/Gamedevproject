@@ -3,7 +3,14 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	for button in find_children("*", "BaseButton", true, false):
+		button.mouse_entered.connect(func(): Sfx.play("switch_room", -4.0))
+
+	Sfx.play("main")
+
+
+func _exit_tree() -> void:
+	Sfx.stop("main")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

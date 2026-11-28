@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dsf1vwhn02tat" path="res://scripts/title.gd" id="1_ascc0"]
 [ext_resource type="Texture2D" uid="uid://c8w1lsaqgyxqd" path="res://assets/GF/Title_Screen.png" id="2_lq0lj"]
 [ext_resource type="FontFile" uid="uid://c4p6a27brdjpe" path="res://assets/UI/AmaticSC-Bold.ttf" id="3_2sdm5"]
+[ext_resource type="AudioStream" uid="uid://cwcup8h51m6to" path="res://assets/SFX/main.mp3" id="4_iyajp"]
 
 [node name="Title screen" type="Node2D" unique_id=96680326]
 script = ExtResource("1_ascc0")
@@ -40,6 +41,9 @@ mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("3_2sdm5")
 theme_override_font_sizes/font_size = 48
 text = "Exit"
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=1913886215]
+stream = ExtResource("4_iyajp")
 
 [connection signal="pressed" from="Button Manager/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Button Manager/Exit" to="." method="_on_exit_pressed"]

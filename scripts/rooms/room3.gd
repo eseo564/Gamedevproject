@@ -83,7 +83,7 @@ func interact_with_door():
 
 
 func interact_with_toolbox():
-	if GameManager.toolbox_opened:
+	if GameManager.toolbox_opened: 
 		if not GameManager.crowbar_acquired:
 			GameManager.crowbar_acquired = true
 			await Dialogue.show_text("A crowbar?")
@@ -173,7 +173,6 @@ func update_room():
 		background.texture = bg_crowbar_collected
 
 	elif GameManager.toolbox_opened:
-		Sfx.play("open_safe") 
 		background.texture = bg_toolbox_opened
 
 	elif GameManager.padlock_dial_attached:

@@ -59,6 +59,7 @@ func setup_hover_cursors(room):
 
 func _on_interactable_hover():
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+	Sfx.play("tick", -6.0)
 
 
 func _on_interactable_exit():
@@ -113,6 +114,7 @@ func update_padlock_display():
 func _on_padlock_enter():
 	if padlock_digits == [1, 9, 8, 3]:
 		GameManager.toolbox_opened = true
+		Sfx.play("open_safe") 
 		hide_padlock()
 		load_room()
 	else:

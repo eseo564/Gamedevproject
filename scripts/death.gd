@@ -2,7 +2,7 @@ extends Control
 
 const TITLE_SCENE = "res://scenes/Title.tscn"
 const FADE_IN_TIME = 1.5
-const HOLD_TIME = 5.0      # how long the death screen stays up
+const HOLD_TIME = 3.0      # how long the death screen stays up
 const FADE_OUT_TIME = 1.5
 
 @onready var fade = $Fade
@@ -10,6 +10,7 @@ const FADE_OUT_TIME = 1.5
 
 func _ready():
 	fade.show()
+	Sfx.play("game_over")
 	fade.modulate.a = 1.0
 
 	var tween = create_tween()
