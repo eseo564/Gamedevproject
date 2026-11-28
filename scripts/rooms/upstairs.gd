@@ -6,7 +6,7 @@ const GIRL_CLOSED = "res://assets/GF/girl_closed.png"    # wide smile, eyes clos
 const GIRL_CRAZY = "res://assets/GF/girl_crazy.png"      # crazy face 
 
 const GIRL_FONT = "res://assets/UI/Stay_With_Me.otf"
-const GIRL_FONT_SIZE = 64   # 0 = same size as normal text; try 36 to 50 if her font looks too small or too big
+const GIRL_FONT_SIZE = 64   # 0 = same size as normal text
 
 const BLOOD_COLORS = [Color(0.4, 0, 0), Color(0.55, 0.02, 0.02), Color(0.72, 0.05, 0.05)]
 
@@ -15,7 +15,14 @@ const BLOOD_COLORS = [Color(0.4, 0, 0), Color(0.55, 0.02, 0.02), Color(0.72, 0.0
 var girl_final_pos = Vector2.ZERO
 var blood: Control
 var red_flash: ColorRect
-var fade: ColorRect
+var fade: ColorRect 
+
+const RED_START = 0.12      # redness after the first stab
+const RED_MAX = 0.75        # redness after the last stab
+const TOTAL_STABS = 22      # 6 + 16 splats in kill_sequence(), update this if you change those counts
+
+var stabs_done = 0
+var red_tween: Tween
 
 
 func _ready():
@@ -51,7 +58,7 @@ func play_scene():
 	await say("But you didn't really think you were leaving, did you?", GIRL_GRIN)
 	await Dialogue.show_text("Please... let me leave!")
 	await Dialogue.show_text("I promise I won't tell anyone!")
-	await say("Didn't you want to stay with me forever?.", GIRL_CLOSED)
+	await say("Didn't you want to stay with me forever?", GIRL_CLOSED)
 	await say("I'm just making your dreams come true~", GIRL_CLOSED)
 	await say("Don't be scared. You won't feel a thing.", GIRL_CLOSED)
 	await say("Now hold still, darling.", GIRL_CRAZY)
@@ -81,7 +88,6 @@ func kill_sequence():
 	var punch = create_tween()
 	punch.tween_property(girl, "scale", girl.scale * 1.12, 0.08)
 
-	flash_red()
 	shake(0.8, 18.0)
 
 	for i in range(6):
@@ -119,10 +125,22 @@ func shake(duration: float, strength: float):
 func flash_red():
 	var tween = create_tween()
 	tween.tween_property(red_flash, "color:a", 0.55, 0.05)
-	tween.tween_property(red_flash, "color:a", 0.2, 0.7)
+	tween.tween_property(red_flash, "color:a", 0.2, 0.7) 
+
+func redden():
+	stabs_done += 1
+	var level = lerp(RED_START, RED_MAX, float(stabs_done) / TOTAL_STABS)
+
+	if red_tween and red_tween.is_valid():
+		red_tween.kill()
+
+	red_tween = create_tween()
+	red_tween.tween_property(red_flash, "color:a", min(level + 0.16, 1.0), 0.03)  # quick pulse on each stab
+	red_tween.tween_property(red_flash, "color:a", level, 0.1)                     # settles at the new level
 
 
 func spawn_splat(center: Vector2, radius: float):
+	redden()  
 	Sfx.play("blood_splat", -16.0, 0.15)  
 	var color = BLOOD_COLORS.pick_random()
 
@@ -203,10 +221,14 @@ func random_point(low: float, high: float) -> Vector2:
 
 
 func make_overlay(color: Color) -> ColorRect:
+	var layer = CanvasLayer.new()
+	layer.layer = 30
+	add_child(layer)
+
 	var rect = ColorRect.new()
 	rect.color = color
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(rect)
+	layer.add_child(rect)
 	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return rect
 
