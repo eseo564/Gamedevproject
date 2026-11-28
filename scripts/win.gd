@@ -3,20 +3,25 @@ extends Node2D
 @onready var background = $Background
 const TITLE_SCENE = "res://scenes/Title.tscn"
 
+const HOLD_LAST = 4.0   # how long the final image stays up before fading out
+
 var frames = [
-	preload("res://assets/backgrounds/win/cityescape.png"),
-	preload("res://assets/backgrounds/win/cityescape2.png"),
-	preload("res://assets/backgrounds/win/cityescape3.png"),
-	preload("res://assets/backgrounds/win/cityescape4.png")
+	{"image": preload("res://assets/backgrounds/win/cityescape.png"), "sound": "", "time": 1.5},
+	{"image": preload("res://assets/backgrounds/win/cityescape2.png"), "sound": "manhole_cover", "time": 1.5},
+	{"image": preload("res://assets/backgrounds/win/cityescape3.png"), "sound": "manhole_close", "time": 1.5},
+	{"image": preload("res://assets/backgrounds/win/cityescape4.png"), "sound": "victory", "time": 0.0},
 ]
 
 
 func _ready():
 	for frame in frames:
-		background.texture = frame
-		await get_tree().create_timer(1.5).timeout
+		background.texture = frame["image"]
+		if frame["sound"] != "":
+			Sfx.play(frame["sound"])
+		if frame["time"] > 0.0:
+			await get_tree().create_timer(frame["time"]).timeout
 
-	await get_tree().create_timer(1.5).timeout   # hold on the last frame
+	await get_tree().create_timer(HOLD_LAST).timeout   # victory sound plays during this hold
 	await fade_out_and_leave(TITLE_SCENE)
 
 

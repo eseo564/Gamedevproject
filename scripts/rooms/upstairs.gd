@@ -18,7 +18,7 @@ var red_flash: ColorRect
 var fade: ColorRect 
 
 const RED_START = 0.12      # redness after the first stab
-const RED_MAX = 0.75        # redness after the last stab
+const RED_MAX = 0.55        # redness after the last stab
 const TOTAL_STABS = 22      # 6 + 16 splats in kill_sequence(), update this if you change those counts
 
 var stabs_done = 0
@@ -49,13 +49,14 @@ func play_scene():
 
 	slide_girl_in()  # she slides in during the pause
 	await Dialogue.show_text("...")
-	Sfx.play("heart_beat",-4)    
+	Sfx.play("heart_beat",-6)    
 
 	await say("Oh? There you are, sweetheart.", GIRL_SMILE)
-	await say("I was just about to head down there, and you saved me the trip.", GIRL_SMILE)
+	await say("You saved me the trouble of heading down there.", GIRL_SMILE)
 	await say("How thoughtful of you~", GIRL_GRIN)
 	await say("I do love a considerate one.", GIRL_GRIN)
-	await say("But you didn't really think you were leaving, did you?", GIRL_GRIN)
+	await say("But you didn't really think you were leaving...", GIRL_GRIN)
+	await say("Did you?", GIRL_GRIN)
 	await Dialogue.show_text("Please... let me leave!")
 	await Dialogue.show_text("I promise I won't tell anyone!")
 	await say("Didn't you want to stay with me forever?", GIRL_CLOSED)

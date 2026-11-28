@@ -17,7 +17,9 @@ const SOUNDS = {
 	"blood_splat": preload("res://assets/SFX/blood_splat.mp3"),
 	"game_over": preload("res://assets/SFX/game_over.mp3"), 
 	"main": preload("res://assets/SFX/main.mp3"), 
-	"tick": preload("res://assets/SFX/hover.mp3")
+	"tick": preload("res://assets/SFX/hover.mp3"), 
+	"manhole_close": preload("res://assets/SFX/manhole_close.mp3"),
+	"victory": preload("res://assets/SFX/victory.mp3"),
 }
 
 var players = {}
