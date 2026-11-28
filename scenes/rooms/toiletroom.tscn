@@ -32,5 +32,5 @@ uv = PackedVector2Array(-445.5, -43)
 
 [node name="FlushSfx" type="AudioStreamPlayer" parent="." unique_id=1181104610]
 stream = ExtResource("3_nvp1v")
-volume_db = -9.237
-pitch_scale = 2.0
+volume_db = -25.658
+pitch_scale = 2.51

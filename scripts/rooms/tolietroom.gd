@@ -40,6 +40,7 @@ func interact_with_toilet():
 	if GameManager.toilet_flushed:
 		GameManager.key_acquired = true
 		await Dialogue.show_text("A key!")
+		Sfx.play("pick_up_key")    
 		Inventory.add_item("key")
 		update_room()
 		return

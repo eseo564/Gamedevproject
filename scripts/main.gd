@@ -66,6 +66,7 @@ func _on_interactable_exit():
 
 
 func _on_right_arrow_pressed():
+	Sfx.play("switch_room",-4)  
 	current_room_index += 1
 
 	if current_room_index >= rooms.size():
@@ -75,6 +76,7 @@ func _on_right_arrow_pressed():
 
 
 func _on_left_arrow_pressed():
+	Sfx.play("switch_room",-4)  
 	current_room_index -= 1
 
 	if current_room_index < 0:

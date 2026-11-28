@@ -70,8 +70,12 @@ func _ready():
 	water.mouse_exited.connect(_on_water_hover_exited)
 
 	check_bucket_fill()
-	update_room()
+	update_room() 
+	
+	Sfx.play("water_drip", -6.0)                   # <-- last line of _ready()
 
+func _exit_tree():
+	Sfx.stop("water_drip")
 
 func play_bite_effect():
 	mouse_sfx.play()
@@ -124,6 +128,7 @@ func interact_with_safe():
 
 	if Inventory.selected_item == "key":
 		await Dialogue.show_text("Open sesame!")
+		Sfx.play("open_safe")  
 		GameManager.safe_opened = true
 		Inventory.remove_item("key")
 		update_room()

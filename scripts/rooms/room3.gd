@@ -69,12 +69,15 @@ func interact_with_door():
 	GameManager.door_clicks += 1	
 
 	if GameManager.door_clicks == 1:
+		Sfx.play("doorknob", 0)   
 		await Dialogue.show_text("It's unlocked...")
 		await Dialogue.show_text("It leads upstairs.")
 	elif GameManager.door_clicks == 2:
+		Sfx.play("doorknob", 0)   
 		await Dialogue.show_text("I don't know if it's a good idea to go up there.")
 		await Dialogue.show_text("She might catch me...")
-	else:
+	else: 
+		Sfx.play("door_creak", 6)      
 		await Dialogue.show_text("...Here goes nothing.")
 		get_tree().change_scene_to_file("res://scenes/rooms/upstairs.tscn")
 
@@ -84,6 +87,7 @@ func interact_with_toolbox():
 		if not GameManager.crowbar_acquired:
 			GameManager.crowbar_acquired = true
 			await Dialogue.show_text("A crowbar?")
+			Sfx.play("crowbar")   
 			Inventory.add_item("crowbar")
 			update_room()
 		return
@@ -117,6 +121,7 @@ func interact_with_sewer():
 	if Inventory.selected_item == "crowbar":
 		GameManager.sewer_opened = true
 		update_room()
+		Sfx.play("manhole_cover")  
 		await Dialogue.show_text("Yes, it opened!")
 		await Dialogue.show_text("I've got to get out of here before she arrives!")
 		return
@@ -168,6 +173,7 @@ func update_room():
 		background.texture = bg_crowbar_collected
 
 	elif GameManager.toolbox_opened:
+		Sfx.play("open_safe") 
 		background.texture = bg_toolbox_opened
 
 	elif GameManager.padlock_dial_attached:

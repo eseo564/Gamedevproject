@@ -99,6 +99,7 @@ func interact_with_cheese():
 
 	if Inventory.selected_item == "stick":
 		GameManager.cheese_acquired = true
+		Sfx.play("bear_trap",-6)  
 		await Dialogue.show_text("Now I can safely get the cheese!")
 		Inventory.remove_item("stick")
 		Inventory.add_item("cheese")
@@ -126,13 +127,15 @@ func interact_with_web():
 		if not GameManager.stick_acquired:
 			GameManager.stick_acquired = true
 			await Dialogue.show_text("A stick!")
+			Sfx.play("stick")   
 			Inventory.add_item("stick")
 			update_room()
 		return
 
 	if Inventory.selected_item == "matches":
 		await Dialogue.show_text("Begone Spiders!")
-		await Dialogue.show_text("Burn in the treacherous pits of hell!")
+		Sfx.play("match_light_up")  
+		await Dialogue.show_text("Burn in the treacherous pits of hell!") 
 		GameManager.web_burned = true
 		Inventory.remove_item("matches")
 		Inventory.clear_selection()

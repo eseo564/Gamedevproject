@@ -37,10 +37,12 @@ func _ready():
 # ---------------- the scene ----------------
 
 func play_scene():
+	Sfx.play("doorshut",-6) 
 	await Dialogue.show_text("Okay, gotta find a way out—")
 
 	slide_girl_in()  # she slides in during the pause
 	await Dialogue.show_text("...")
+	Sfx.play("heart_beat",-4)    
 
 	await say("Oh? There you are, sweetheart.", GIRL_SMILE)
 	await say("I was just about to head down there, and you saved me the trip.", GIRL_SMILE)
@@ -51,7 +53,7 @@ func play_scene():
 	await Dialogue.show_text("I promise I won't tell anyone!")
 	await say("Didn't you want to stay with me forever?.", GIRL_CLOSED)
 	await say("I'm just making your dreams come true~", GIRL_CLOSED)
-	await say("Don't be scared. It only hurts for a little while.", GIRL_CLOSED)
+	await say("Don't be scared. You won't feel a thing.", GIRL_CLOSED)
 	await say("Now hold still, darling.", GIRL_CRAZY)
 	await say("Let me show you my love~", GIRL_CRAZY)
 
@@ -63,7 +65,7 @@ func say(text: String, texture_path: String):
 	await Dialogue.show_text(text, GIRL_FONT, GIRL_FONT_SIZE)
 
 
-func slide_girl_in():
+func slide_girl_in(): 
 	var screen = get_viewport_rect().size
 	var width = girl.texture.get_width() * girl.scale.x
 	girl.position = Vector2(screen.x + width, girl_final_pos.y)
@@ -75,6 +77,7 @@ func slide_girl_in():
 
 
 func kill_sequence():
+	Sfx.stop("heart_beat")   
 	var punch = create_tween()
 	punch.tween_property(girl, "scale", girl.scale * 1.12, 0.08)
 
@@ -120,6 +123,7 @@ func flash_red():
 
 
 func spawn_splat(center: Vector2, radius: float):
+	Sfx.play("blood_splat", -16.0, 0.15)  
 	var color = BLOOD_COLORS.pick_random()
 
 	var splat = Node2D.new()
