@@ -50,7 +50,7 @@ func update_inventory():
 			icon.texture = item_textures[item_name]
 
 			# Owned item uses pointing-hand cursor
-			slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			slot.mouse_default_cursor_shape = Control.CURSOR_HELP
 
 		# Show selection highlight
 		if Inventory.is_selected(item_name):

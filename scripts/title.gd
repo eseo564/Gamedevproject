@@ -4,6 +4,7 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for button in find_children("*", "BaseButton", true, false):
+		button.mouse_default_cursor_shape = Control.CURSOR_ARROW 
 		button.mouse_entered.connect(func(): Sfx.play("switch_room", -4.0))
 
 	Sfx.play("main")

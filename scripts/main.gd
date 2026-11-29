@@ -10,6 +10,7 @@ var rooms = [
 
 var current_room_index = 0
 var padlock_digits = [0, 0, 0, 0]
+var hovering_interactable = false
 
 func _ready():
 	$CanvasLayer/LeftArrow.pressed.connect(_on_left_arrow_pressed)
@@ -18,8 +19,8 @@ func _ready():
 	setup_arrow_glow($CanvasLayer/LeftArrow)
 	setup_arrow_glow($CanvasLayer/RightArrow)
 
-	$CanvasLayer/LeftArrow.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	$CanvasLayer/RightArrow.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	$CanvasLayer/LeftArrow.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	$CanvasLayer/RightArrow.mouse_default_cursor_shape = Control.CURSOR_ARROW
 	
 	$CanvasLayer/PadlockUI/Digit1.pressed.connect(_on_digit_pressed.bind(0))
 	$CanvasLayer/PadlockUI/Digit2.pressed.connect(_on_digit_pressed.bind(1))
@@ -28,7 +29,9 @@ func _ready():
 	$CanvasLayer/PadlockUI/EnterButton.pressed.connect(_on_padlock_enter)
 	$CanvasLayer/PadlockUI/CloseButton.pressed.connect(hide_padlock)
 
-	$CanvasLayer/PadlockUI.hide()
+	$CanvasLayer/PadlockUI.hide() 
+	
+	Inventory.selection_changed.connect(update_cursor)
 	
 	load_room()
 
@@ -58,12 +61,23 @@ func setup_hover_cursors(room):
 
 
 func _on_interactable_hover():
-	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+	hovering_interactable = true
+	update_cursor()
 	Sfx.play("tick", -6.0)
 
 
 func _on_interactable_exit():
-	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	hovering_interactable = false
+	update_cursor()
+
+
+func update_cursor():
+	if not hovering_interactable:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	elif Inventory.selected_item != "":
+		Input.set_default_cursor_shape(Input.CURSOR_CAN_DROP)   # use.png
+	else:
+		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)   # hover.png
 
 
 func _on_right_arrow_pressed():
