@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bajwwhd1yd0fc" path="res://assets/UI/inventory bar.png" id="3_jyhfs"]
 [ext_resource type="Script" uid="uid://c17rg7vi0krnl" path="res://scripts/inventory/inventory_ui.gd" id="4_jyhfs"]
 [ext_resource type="AudioStream" uid="uid://dh1b1ri5lt3bx" path="res://assets/SFX/ambience.mp3" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://d3xm167eoq61e" path="res://scripts/arrival_timer.gd" id="7_o6xl0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jqhgv"]
 shader = ExtResource("2_tbgi4")
@@ -349,6 +350,9 @@ text = "CLOSE"
 stream = ExtResource("6_tefeu")
 volume_db = -8.0
 autoplay = true
+
+[node name="ArrivalTimer" type="Node" parent="." unique_id=1845639210]
+script = ExtResource("7_o6xl0")
 
 [connection signal="pressed" from="CanvasLayer/LeftArrow" to="." method="_on_left_arrow_pressed"]
 [connection signal="pressed" from="CanvasLayer/RightArrow" to="." method="_on_right_arrow_pressed"]

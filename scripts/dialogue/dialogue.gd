@@ -50,6 +50,8 @@ func _type_text(text: String):
 	label.text = _wrap(text)
 	revealing = false
 
+func is_busy() -> bool:
+	return box.visible
 
 func _input(event):
 	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):

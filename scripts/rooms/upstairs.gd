@@ -1,4 +1,5 @@
 extends Control
+class_name UpstairsScene
 
 const GIRL_SMILE = "res://assets/GF/girl_smile.png"      # slight smile
 const GIRL_GRIN = "res://assets/GF/girl_grin.png"        # wide smile with teeth
@@ -24,6 +25,7 @@ const TOTAL_STABS = 22      # 6 + 16 splats in kill_sequence(), update this if y
 var stabs_done = 0
 var red_tween: Tween
 
+var start_from_black = true
 
 func _ready():
 	girl_final_pos = girl.position
@@ -35,9 +37,10 @@ func _ready():
 	blood.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	red_flash = make_overlay(Color(0.6, 0, 0, 0))
-	fade = make_overlay(Color(0, 0, 0, 1))
+	fade = make_overlay(Color(0, 0, 0, 1.0 if start_from_black else 0.0))
 
-	await fade_to(0.0, 1.0)
+	if start_from_black:
+		await fade_to(0.0, 1.0)
 	await play_scene()
 
 

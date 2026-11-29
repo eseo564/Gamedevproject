@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cw6fbiiv20iow"]
+
+[ext_resource type="Script" uid="uid://dgjusip514sa7" path="res://scripts/arrival.gd" id="1_d8128"]
+[ext_resource type="Texture2D" uid="uid://yqnpeohfypgv" path="res://assets/GF/girl_smile.png" id="3_08qqp"]
+
+[node name="Arrival" type="Control" unique_id=1816745394]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_d8128")
+
+[node name="Girl" type="Sprite2D" parent="." unique_id=448624077]
+position = Vector2(665, 388.00003)
+scale = Vector2(0.32373047, 0.32373047)
+texture = ExtResource("3_08qqp")
