@@ -18,6 +18,7 @@ var waiting_for_click = false
 var panels = [
 	{
 		"image": "res://assets/backgrounds/intro/intro1.png",
+		"music": "intro_music1",
 		"lines": [
 			"You are a hopeless romantic.",
 			"Unable to find love with every person you've dated.",
@@ -65,6 +66,7 @@ var panels = [
 	},
 	{
 		"image": "res://assets/backgrounds/intro/intro6.png",
+		"music": "intro_music2",
 		"lines": [
 			"Surprisingly, she turns out to be a murderous serial killer.",
 			"Whose next victim is right in front of her.",
@@ -88,6 +90,19 @@ var panels = [
 ]
 
 
+var current_music = ""
+
+func change_music(track: String):
+	if current_music != "":
+		Sfx.stop(current_music)
+	current_music = track
+	Sfx.play(track, -4.0)
+
+
+func _exit_tree():
+	Sfx.stop("intro_music1")
+	Sfx.stop("intro_music2")
+
 func _ready():
 	fade.show()
 	fade.modulate.a = 1.0
@@ -100,6 +115,9 @@ func _ready():
 
 func play_intro():
 	for panel in panels:
+		if panel.has("music"):
+			change_music(panel["music"])
+
 		var has_image = panel["image"] != ""
 
 		if has_image:

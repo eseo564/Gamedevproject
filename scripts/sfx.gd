@@ -20,6 +20,8 @@ const SOUNDS = {
 	"tick": preload("res://assets/SFX/hover.mp3"), 
 	"manhole_close": preload("res://assets/SFX/manhole_close.mp3"),
 	"victory": preload("res://assets/SFX/victory.mp3"),
+	"intro_music1": preload("res://assets/SFX/intro_music1.mp3"),
+	"intro_music2": preload("res://assets/SFX/intro_music2.mp3"),
 }
 
 var players = {}
